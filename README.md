@@ -1,26 +1,39 @@
-# Yatube API - final assignment
+# Yatube API — финальное задание
 
-REST API for a social blog: posts, comments, groups and subscriptions, built
-with Django REST Framework for the Yandex Practicum final assignment.
+REST API социального блога: посты, комментарии, группы и подписки. Сделано на
+Django REST Framework для финального задания Яндекс Практикума.
 
-## Endpoints
+## Что реализовано
 
-| Path | What it does |
+- Посты: список, создание, редактирование и удаление.
+- Комментарии к постам.
+- Группы (только чтение).
+- Подписка на автора и список своих подписок.
+- JWT-аутентификация.
+- Поиск и сортировка в списке постов.
+
+## Эндпоинты
+
+| Путь | Что делает |
 |---|---|
-| `/api/v1/posts/` | List, create, update and delete posts |
-| `/api/v1/posts/{id}/comments/` | Comments of a post |
-| `/api/v1/groups/` | Read-only group list |
-| `/api/v1/follow/` | Subscribe to an author |
-| `/api/v1/jwt/create/` | Obtain a JWT pair |
+| `/api/v1/posts/` | Список, создание, изменение и удаление постов |
+| `/api/v1/posts/{id}/comments/` | Комментарии поста |
+| `/api/v1/groups/` | Список групп, только чтение |
+| `/api/v1/follow/` | Подписка на автора |
+| `/api/v1/jwt/create/` | Получение пары JWT-токенов |
 
-Post lists support `search` and `ordering` query parameters.
+Список постов поддерживает параметры `search` и `ordering`.
 
-## Authentication
+## Аутентификация
 
-JWT: send `Authorization: Bearer <access>` after obtaining a token from
-`/api/v1/jwt/create/`.
+JWT: после получения токена на `/api/v1/jwt/create/` передавайте заголовок
+`Authorization: Bearer <access>`.
 
-## Run
+## Требования
+
+Python 3.10+ и зависимости из `requirements.txt`.
+
+## Как запустить
 
 ```bash
 python -m venv venv && source venv/bin/activate
@@ -30,11 +43,14 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-## Tests
+## Тесты
 
 ```bash
 pytest
 ```
 
-The suite covers posts, comments, groups, follows and the JWT flow. The
-`postman_collection/` directory contains a matching request collection.
+Набор покрывает посты, комментарии, группы, подписки и работу с JWT.
+
+## Примечания
+
+В `postman_collection/` лежит коллекция запросов, повторяющая все эндпоинты.
